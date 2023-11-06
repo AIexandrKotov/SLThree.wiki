@@ -1,8 +1,27 @@
-# Table of contents
+# All expressions
+- [List initializer](#list-initializer)
+- [Tuple initializer](#tuple-initializer)
+- [Dictionary initializer](#dictionary-initializer)
+
+## List initializer
+```
+list = [1, 2, 3];
+```
+## Tuple initializer
+```
+tuple = (1, 2, 3);
+```
+## Dictionary initializer
+```
+dict = {1: 0, 2: 1, 3: 2};
+```
+
+# All statements
 - [Expression](#expression)
 - [Condition](#сondition)
-- [Cycles](#сycles)
+- [Loops](#loops)
   - [while](#while)
+  - [foreach](#foreach)
 - [Switch](#switch)
 - [Using](#using)
 - [Return](#return)
@@ -28,11 +47,12 @@ if (true) true;
 else false;
 ```
 
-## Cycles
+## Loops
 
-The following is true for all cycles:
-- `break;` breaks the cycle
-- `continue;` start new iteration of cycle
+The following is true for all loops:
+- `break;` breaks the loop
+- `continue;` start new iteration of loop
+- As with the `if`, the loop body must be between `{` `}` 
 
 ### While
 `while` in SLThree like in C:
@@ -40,11 +60,13 @@ The following is true for all cycles:
 a = 0;
 while ((a += 1) < 10) { global.println(a); }
 ```
+### Foreach
+`foreach` in SLThree almost like in C#:
+```
+foreach (x in linq.range(1, 10)) { global.println(x); }
+```
+This example uses `linq`, see [more details](github.com/AIexandrKotov/SLThree/wiki/linq)
 
-But you can't do that:
-```
-while (false) false;
-```
 ## Switch
 `switch` statement in SLThree almost like in C#, but:
 - You don't need to use `break;`
