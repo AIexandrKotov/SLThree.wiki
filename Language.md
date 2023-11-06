@@ -103,4 +103,4 @@ func = a => {
 func(2);
 ```
 
-This article is actual for LANG 0.2.0
+This article is actual for LANG 0.3.0
