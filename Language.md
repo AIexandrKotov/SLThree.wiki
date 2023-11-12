@@ -2,10 +2,12 @@
 - [List initializer](#list-initializer)
 - [Tuple initializer](#tuple-initializer)
 - [Dictionary initializer](#dictionary-initializer)
+- [Dictionary initializer](#chooser-initializer)
 
 ### Expressions supporing
 |Expression            |Versions   |
 |----------------------|-----------|
+|Chooser initializer   |LANG 0.4.0+|
 |List initializer      |LANG 0.3.0+|
 |Tuple initializer     |LANG 0.3.0+|
 |Dictionary initializer|LANG 0.3.0+|
@@ -15,6 +17,7 @@
 list = [1, 2, 3];
 ```
 ## Tuple initializer
+- That initializer doesn't support tuples with < 2 elements 
 ```
 tuple = (1, 2, 3);
 ```
@@ -22,6 +25,35 @@ tuple = (1, 2, 3);
 ```
 dict = {1: 0, 2: 1, 3: 2};
 ```
+## Chooser initializer
+Choosers is entities that returns random value.
+There are two types of сhoosers:
+### Equalchance chooser
+Each value has the same chance of being returned
+```
+using console;
+while (console.readln() != "") {
+    console.writeln("yes" \ "no");
+}
+```
+### Chance chooser
+For each value, you set a certain chance of return
+```
+using console;
+while (console.readln() != "") {
+    console.writeln("yes": 30% \ "no": 70% \ "gtfo": 0.1%);
+}
+```
+
+### Getting chooser as object
+To get chooser, it is enough to use `as \`
+```
+x = (1 \ 2 \ 3) as \;
+x.Choose();
+```
+See also chooser definitions:
+- EqualchanceChooser&lt;T&gt;
+- ChanceChooser&lt;T&gt;
 
 # All statements
 - [Expression](#expression)
