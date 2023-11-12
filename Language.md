@@ -3,6 +3,13 @@
 - [Tuple initializer](#tuple-initializer)
 - [Dictionary initializer](#dictionary-initializer)
 
+### Expressions supporing
+|Expression            |Versions   |
+|----------------------|-----------|
+|List initializer      |LANG 0.3.0+|
+|Tuple initializer     |LANG 0.3.0+|
+|Dictionary initializer|LANG 0.3.0+|
+
 ## List initializer
 ```
 list = [1, 2, 3];
@@ -25,6 +32,17 @@ dict = {1: 0, 2: 1, 3: 2};
 - [Switch](#switch)
 - [Using](#using)
 - [Return](#return)
+
+### Statements supporing
+|Statement             |Versions   |
+|----------------------|-----------|
+|Loops foreach         |LANG 0.3.0+|
+|Switch                |LANG 0.2.0+|
+|Using                 |LANG 0.2.0+|
+|Return                |LANG 0.2.0+|
+|Expression            |LANG 0.1.0+|
+|Condition             |LANG 0.1.0+|
+|Loops while           |LANG 0.1.0+|
 
 ## Expression
 You can use any expression as an statement like in C:
