@@ -20,7 +20,7 @@
 ### Type matches
 |SLThree type|C# type|bits|suffix|suffix required   |example        |
 |-----------:|------:|:--:|-----:|:----------------:|:-------------:|
-|         f64| double|64  |f64   |:heavy_minus_sign:|2.0, 1f64,     |
+|         f64| double|64  |f64   |:heavy_minus_sign:|2.0, 1f64      |
 |         i64|   long|64  |i64   |:heavy_minus_sign:|10             |
 |         f64| double|64  |%     |:heavy_plus_sign: |50%            |
 |         u64|  ulong|64  |u64   |:heavy_plus_sign: |10u64          |
