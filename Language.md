@@ -2,7 +2,7 @@
 - [List initializer](#list-initializer)
 - [Tuple initializer](#tuple-initializer)
 - [Dictionary initializer](#dictionary-initializer)
-- [Dictionary initializer](#chooser-initializer)
+- [Chooser definition](#chooser-definition)
 
 ### Expressions supporing
 |Expression            |Versions   |
@@ -25,7 +25,7 @@ tuple = (1, 2, 3);
 ```
 dict = {1: 0, 2: 1, 3: 2};
 ```
-## Chooser initializer
+## Chooser definition
 Choosers is entities that returns random value.
 There are two types of сhoosers:
 ### Equalchance chooser
