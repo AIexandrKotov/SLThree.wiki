@@ -73,12 +73,38 @@ x = null;
 |binary 2    |[`+`, `-`](#arithmetic-operators)|
 |binary 1    |[`*`, `/`, `%`](#arithmetic-operators)|
 |unary       |[`+`, `-`](#arithmetic-operators)<br/>[`!`, `~`](#logical-and-bit-operators)|
-|primary     |[`(`x`)`](#arithmetic-operators)<br/>[x`.`y](#access-operator)<br/>[x`[`y`]`](#indexator)<br/>[`typeof(`x`)`](#typeof-t-operator)<br/>[x`(``)`](#invoke-operator)<br/>[`(`x, y`)`, `[`x, y`]`, `{`x`:` y`}`](#simple-initializers)<br/>`global`, `this`, `self`, `x`|
+|primary     |[`(`x`)`](#arithmetic-operators)<br/>[x`.`y](#access-operator)<br/>[x`[`y`]`](#indexator)<br/>[`typeof(`x`)`](#typeof-t-operator)<br/>[x`(` `)`](#invoke-operator)<br/>[`(`x, y`)`, `[`x, y`]`, `{`x`:` y`}`](#simple-initializers)<br/>`global`, `this`, `self`, `x`|
 
-### Minimal
+## Arithmetic operators
+List of arithmetic operators:
+- Unary `+`, `-`
+- Binary `+`, `-`, `*`, `/`, `%`
+- Brackets `(`, `)`
+
 ```
-x = null == null ? "yeah" : 25;
+1 + (2 * -3 / 4.0) % 5 - 6;   // -6.5
 ```
+
+## Logical and bit operators
+### Logical
+List of thoose operators:
+- Unary not `!`
+- Binary and `&&`, or `||`, xor `^`
+- Binary and `&`, or `|`
+  - For the `&` and `|`, it is true that their right part will be executed independently of the left
+```csharp
+a = 0; (a += 1) == 0 && (a += 1) != 0; a; //1
+a = 0; (a += 1) == 0 &  (a += 1) != 0; a; //2
+a = 0; (a += 1) != 0 || (a += 1) == 0; a; //1
+a = 0; (a += 1) != 0 |  (a += 1) == 0; a; //2
+```
+
+### Bit
+List of thoose operators:
+- Unary `~`
+- Binary bit and `&`, bit or `|`, bit xor `^`
+  - It is planned to add a bitwise shift later
+
 
 # Simple initializers
 - Tuples with < 2 elements doesn't supported
