@@ -38,9 +38,9 @@
 ### Prefixes
 |prefix|meaning               |example          |
 |-----:|----------------------|-----------------|
-|0b    |binary numeric        |0b255u8          |
-|0o    |octal numeric         |0o777_777        |
-|0x    |hexadecimal numeric   |0xD15EA5Ei32     |
+|0b    |binary numeric        |0b11111111u8     |
+|0o    |octal numeric         |0o777_777i32     |
+|0x    |hexadecimal numeric   |0xD15EA5E        |
 
 
 # Simple initializers
