@@ -107,7 +107,7 @@ List of thoose operators:
 
 
 # Simple initializers
-- Tuples with < 2 elements doesn't supported
+- Tuples with < 2 elements aren't supported
 ```python
 list  = [1, 2, 3];
 tuple = (1, 2, 3);
