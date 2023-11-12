@@ -230,4 +230,4 @@ func = a => {
 func(2);
 ```
 
-This article is actual for LANG 0.3.0
+This article is valid for LANG 0.4
