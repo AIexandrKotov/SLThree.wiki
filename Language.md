@@ -1,10 +1,9 @@
 # All expressions
 - [Literals](#literals)
   - [Numerics](#numerics)
+    - [Type matches](#type-matches)
+    - [Prefixes](#prefixes)
 - [Simple initializers](#simple-initializers)
-  - [List initializer](#list-initializer)
-  - [Tuple initializer](#tuple-initializer)
-  - [Dictionary initializer](#dictionary-initializer)
 - [Chooser definition](#chooser-definition)
   - [Equalchance chooser](#equalchance-chooser)
   - [Chance chooser](#chance-chooser)
@@ -25,8 +24,9 @@
 ### Type matches
 |SLThree type|C# type|bits|suffix|suffix required   |example        |
 |-----------:|------:|:--:|-----:|:----------------:|:-------------:|
-|         f64| double|64  |f64   |:heavy_minus_sign:|2.0, 1f64      |
+|         f64| double|64  |f64   |:heavy_minus_sign:|2.0, 1f64,     |
 |         i64|   long|64  |i64   |:heavy_minus_sign:|10             |
+|         f64| double|64  |%     |:heavy_plus_sign: |50%            |
 |         u64|  ulong|64  |u64   |:heavy_plus_sign: |10u64          |
 |         f32|  float|32  |f32   |:heavy_plus_sign: |0.25f32        |
 |         i32|    int|32  |i32   |:heavy_plus_sign: |-16_000_000i32 |
@@ -36,26 +36,30 @@
 |          i8|  sbyte|8   |i8    |:heavy_plus_sign: |-128i8         |
 |          u8|   byte|8   |u8    |:heavy_plus_sign: |255u8          |
 ### Prefixes
+
 |prefix|meaning               |example          |
 |-----:|----------------------|-----------------|
 |0b    |binary numeric        |0b11111111u8     |
 |0o    |octal numeric         |0o777_777i32     |
 |0x    |hexadecimal numeric   |0xD15EA5E        |
 
+## Other
+
+### Strings and chars
+```csharp
+c1 = '\n'; c2 = ' '; c3 = 0 as char;
+s1 = "\n\r\t\\ supporting escapes like in C# \" ";
+s2 = $"{s1} supports interpolation like in C#, but without formating";
+s3 = $"nested {$"2 + 2 = {2 + 2}"}";
+```
+
 
 # Simple initializers
-## List initializer
-```
-list = [1, 2, 3];
-```
-## Tuple initializer
-- That initializer doesn't support tuples with < 2 elements 
-```
+- Tuples with < 2 elements doesn't supported
+```python
+list  = [1, 2, 3];
 tuple = (1, 2, 3);
-```
-## Dictionary initializer
-```
-dict = {1: 0, 2: 1, 3: 2};
+dict  = {1: 0, 2: 1, 3: 2};
 ```
 # Chooser definition
 Choosers is entities that returns random value.
