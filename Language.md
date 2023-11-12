@@ -59,7 +59,23 @@ x = null;
 
 # Operators
 
-## Ternary operator
+## Priorities
+|group       |operators                                       |
+|------------|------------------------------------------------|
+|minimal     |[x `\` y](#equalchance-chooser)<br/>[x`:` 10% `\` y`:` 20%](#chance-chooser)|
+|binary 9    |[`=`, `+=`, `-=`, `*=`, `/=`, `&=`, `│=`, `^=`](#assigns)<br/>[`=>`](#method-definition)<br/>[`context`](#context-definition)|
+|ternary     |[x`?`y`:`z](#ternary-operator)|
+|binary 7    |[`││`](#logical-and-bit-operators)|
+|binary 6    |[`&&`](#logical-and-bit-operators)|
+|binary 5    |[`^`, `&`, `│`](#logical-and-bit-operators)|
+|binary 4    |[`==`, `!=`](#comparison-operators)|
+|binary 3    |[`>=`, `<=`, `>`, `<`](#comparison-operators)<br/>[`as`](#cast-operator)|
+|binary 2    |[`+`, `-`](#arithmetic-operators)|
+|binary 1    |[`*`, `/`, `%`](#arithmetic-operators)|
+|unary       |[`+`, `-`](#arithmetic-operators)<br/>[`!`, `~`](#logical-and-bit-operators)|
+|primary     |[`(`x`)`](#arithmetic-operators)<br/>[x`.`y](#access-operator)<br/>[x`[`y`]`](#indexator)<br/>[`typeof(`x`)`](#typeof-t-operator)<br/>[x`(``)`](#invoke-operator)<br/>[`(`x, y`)`, `[`x, y`]`, `{`x`:` y`}`](#simple-initializers)<br/>`global`, `this`, `self`, `x`|
+
+### Minimal
 ```
 x = null == null ? "yeah" : 25;
 ```
