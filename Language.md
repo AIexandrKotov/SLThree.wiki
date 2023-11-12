@@ -9,14 +9,6 @@
   - [Chance chooser](#chance-chooser)
   - [Getting chooser as object](#getting-chooser-as-object)
 
-### Expressions supporing
-|Expression            |Versions   |
-|----------------------|-----------|
-|Chooser initializer   |LANG 0.4.0+|
-|List initializer      |LANG 0.3.0+|
-|Tuple initializer     |LANG 0.3.0+|
-|Dictionary initializer|LANG 0.3.0+|
-
 # Literals
 
 ## Numerics
@@ -100,17 +92,6 @@ See also chooser definitions:
 - [Switch](#switch)
 - [Using](#using)
 - [Return](#return)
-
-## Statements supporing
-|Statement             |Versions   |
-|----------------------|-----------|
-|Loops foreach         |LANG 0.3.0+|
-|Switch                |LANG 0.2.0+|
-|Using                 |LANG 0.2.0+|
-|Return                |LANG 0.2.0+|
-|Expression            |LANG 0.1.0+|
-|Condition             |LANG 0.1.0+|
-|Loops while           |LANG 0.1.0+|
 
 # Expression
 You can use any expression as an statement like in C:
