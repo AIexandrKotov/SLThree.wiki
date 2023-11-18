@@ -1,2 +1,2 @@
-- [Epxressions](https://github.com/AIexandrKotov/SLThree/wiki/Expressions)
+- [Expressions](https://github.com/AIexandrKotov/SLThree/wiki/Expressions)
 - [Statements](https://github.com/AIexandrKotov/SLThree/wiki/Statements)
