@@ -62,13 +62,13 @@ x = null;
 ## Priorities
 |group       |operators                                       |
 |------------|------------------------------------------------|
-|minimal     |[x `\` y](#equalchance-chooser)<br/>[x`:` 10% `\` y`:` 20%](#chance-chooser)|
 |binary 9    |[`=`, `+=`, `-=`, `*=`, `/=`, `&=`, `│=`, `^=`](#assigns)<br/>[`=>`](#method-definition)<br/>[`context`](#context-definition)|
 |ternary     |[x`?`y`:`z](#ternary-operator)|
+|binary 8    |[x `\` y](#equalchance-chooser)<br/>[x`:` 10% `\` y`:` 20%](#chance-chooser)|
 |binary 7    |[`││`](#logical-and-bit-operators)|
 |binary 6    |[`&&`](#logical-and-bit-operators)|
 |binary 5    |[`^`, `&`, `│`](#logical-and-bit-operators)|
-|binary 4    |[`==`, `!=`](#comparison-operators)|
+|binary 4    |[`==`, `!=`](#comparison-operators)<br/>[`is`](#is-operator)|
 |binary 3    |[`>=`, `<=`, `>`, `<`](#comparison-operators)<br/>[`as`](#cast-operator)|
 |binary 2    |[`+`, `-`](#arithmetic-operators)|
 |binary 1    |[`*`, `/`, `%`](#arithmetic-operators)|
