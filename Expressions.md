@@ -1,18 +1,3 @@
-# All expressions
-- [Literals](#literals)
-  - [Numerics](#numerics)
-    - [Type matches](#type-matches)
-    - [Prefixes](#prefixes)
-  - [Other](#other)
-    - [Strings and chars](#strings-and-chars)
-    - [Bool and null](#bool-and-null)
-- [Operators](#operators)
-- [Simple initializers](#simple-initializers)
-- [Chooser definition](#chooser-definition)
-  - [Equalchance chooser](#equalchance-chooser)
-  - [Chance chooser](#chance-chooser)
-  - [Getting chooser as object](#getting-chooser-as-object)
-
 # Literals
 
 ## Numerics
@@ -62,18 +47,19 @@ x = null;
 ## Priorities
 |group       |operators                                       |
 |------------|------------------------------------------------|
-|binary 9    |[`=`, `+=`, `-=`, `*=`, `/=`, `&=`, `│=`, `^=`](#assigns)<br/>[`=>`](#method-definition)<br/>[`context`](#context-definition)|
+|binary 9    |[`=`, `+=`, `-=`, `*=`, `/=`, `&=`, `│=`, `^=`](#assigns)<br/>[`=>`](#method-definition)|
 |ternary     |[x`?`y`:`z](#ternary-operator)|
 |binary 8    |[x `\` y](#equalchance-chooser)<br/>[x`:` 10% `\` y`:` 20%](#chance-chooser)|
 |binary 7    |[`││`](#logical-and-bit-operators)|
 |binary 6    |[`&&`](#logical-and-bit-operators)|
 |binary 5    |[`^`, `&`, `│`](#logical-and-bit-operators)|
-|binary 4    |[`==`, `!=`](#comparison-operators)<br/>[`is`](#is-operator)|
-|binary 3    |[`>=`, `<=`, `>`, `<`](#comparison-operators)<br/>[`as`](#cast-operator)|
+|binary 4    |[`==`, `!=`, `is`](#comparison-operators)|
+|binary 3    |[`>=`, `<=`, `>`, `<`](#comparison-operators)|
 |binary 2    |[`+`, `-`](#arithmetic-operators)|
 |binary 1    |[`*`, `/`, `%`](#arithmetic-operators)|
+|binary 0    |[`as`](#cast-operator)|
 |unary       |[`+`, `-`](#arithmetic-operators)<br/>[`!`, `~`](#logical-and-bit-operators)|
-|primary     |[`(`x`)`](#arithmetic-operators)<br/>[x`.`y](#access-operator)<br/>[x`[`y`]`](#indexator)<br/>[`typeof(`x`)`](#typeof-t-operator)<br/>[x`(` `)`](#invoke-operator)<br/>[`(`x, y`)`, `[`x, y`]`, `{`x`:` y`}`](#simple-initializers)<br/>`global`, `this`, `self`, `x`|
+|primary     |[`(`x`)`](#arithmetic-operators)<br/>[x`.`y](#access-operator)<br/>[x`[`y`]`](#indexator)<br/>[x`(` `)`](#invoke-operator)<br/>[`(`x, y`)`, `[`x, y`]`, `{`x`:` y`}`](#simple-initializers)<br/>[`new` x`(` `)`](#new-expression)<br/>[`typeof(`x`)`, `typeof(`x`<`T`>)`](#typeof-expression)<br/>[`@`x, `@`x`::`y, `@`x`::`y`(``)` ](#reflection-operator)<br/>[`global`, `upper`, `this`, `self`](#special-names)|
 
 ## Arithmetic operators
 List of arithmetic operators:
@@ -104,6 +90,122 @@ List of thoose operators:
 - Unary `~`
 - Binary bit and `&`, bit or `|`, bit xor `^`
   - It is planned to add a bitwise shift later
+
+## Assigns
+You can assign a value to a variables, indexators and tuples
+List of extended assigns:
+- `=`, `+=`, `-=`, `*=`, `/=`, `&=`, `|=`, `^=`
+```csharp
+a = 2; a += 3;
+b = [1]; b[0] = 4;
+(self.a, self.b) = (0, 0);
+```
+There is also an operation to calculate the name on the right side
+
+It works with:
+- contextes
+- slt methods
+- any types declared property with `[WrapperInjectContextName]`
+
+```csharp
+? = new context A;
+```
+
+## Method definition
+It looks like the definition of a lambda expression in C#:
+```csharp
+x = () => 2;
+sum = (a, b) => {
+    return a + b;
+};
+```
+Methods can have modifiers:
+- The `implicit` modifier will allow an implicit cast in the method
+- The `recursive` modifier will force the method to create a new context for each of its execution
+```csharp
+this.fib = recursive n => {
+    if (n < 2) { 
+        return n;
+    }
+    else { 
+        return this.fib(n - 2) + this.fib(n - 1);
+    }
+};
+(implicit (a, b) => a + b))(2i32, 1u16);
+```
+
+## Ternary operator
+The ternary operator is identical to C
+```csharp
+to_bool = num => num == 0 ? false : true;
+```
+
+## Comparison operators
+- Obviously, what do the operators `>=`, `<=`, `>`, `<` do
+- Operators `==` and `!=` proceed to compare links if they have not compared anything else
+```csharp
+x = (a, b) => a == b;
+x(3i16, 3i16); //False, because in explicit mode supports only 64-bit nums
+```
+- Operator `is` not is pattern matching, it is needed to check the type
+```csharp
+(1 is i64, 1.0 is f64);
+```
+## Cast operator
+Similar to the explicit cast in C#, but:
+- If the cast failed, it will return the original object
+```csharp
+sum = (a, b) => a as i64 + b as i64;
+```
+Type support:
+- `<IConvertible> as <primitive type>`
+- `<primitive> as <enum>`
+- `<string> as <enum>` — Parsing str to enum
+- `<context> as <System.Type>` — uwnrapping object in type
+- `<Type> as context` — wrapping static elements of type in context
+- `<any> as context` — wrapping object in context
+- `<any> as string` — object.ToString()
+
+## Reflection operator
+It helps to get types, methods and properties
+Differences between `@T` and `typeof(T)`:
+- `@` works in runtime, due to which it has access to types obtained through `using`
+- `@` does not support generics
+
+Getting a specific method overload:
+```csharp
+write_bool = @System.Console::WriteLine(bool);
+write_obj = @System.Console::WriteLine(object);
+```
+
+## Typeof expression
+Similar to `typeof` in C#
+- Does not support generic definitions of types (such C# `typeof(Tuple<,>)`)
+```csharp
+a = typeof(i64);
+b = typeof(System.Collections.Generic.List<i32>);
+```
+
+## Special names
+There are 4 special context names
+- `global` gives access to the global context, in the C# language it is a field of a static class
+- `self` gives access to the current context. In any case, when you use a variable `a`, you can also get it by `self.a`
+- `this` gives access to the current context. The difference from `self` is that some entities have their own context (for example, methods)
+```csharp
+context x {
+    a = 1;
+    // self.a is argument
+    // this.a is variable of context A
+    sum_with = (a) => self.a + this.a;
+}
+```
+- `upper` gives access to the top level context
+```csharp
+b = 2;
+context x {
+    get_upper_b = () => upper.b;
+}
+```
 
 
 # Simple initializers
@@ -140,5 +242,7 @@ x = (1 \ 2 \ 3) as \;
 x.Choose();
 ```
 See also chooser definitions:
-- EqualchanceChooser&lt;T&gt;
-- ChanceChooser&lt;T&gt;
+- [EqualchanceChooser&lt;T&gt;](https://github.com/AIexandrKotov/SLThree/blob/master/SLThree/Tools/Generic/EqualchanceChooser.cs)
+- [ChanceChooser&lt;T&gt;](https://github.com/AIexandrKotov/SLThree/blob/master/SLThree/Tools/Generic/ChanceChooser.cs)
+
+*This article is valid for LANG 0.5*
