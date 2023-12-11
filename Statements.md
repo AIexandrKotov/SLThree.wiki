@@ -29,12 +29,14 @@ The following is true for all loops:
 ## While
 `while` in SLThree like in C:
 ```csharp
+using console;
 a = 0;
-while ((a += 1) < 10) { global.println(a); }
+while ((a += 1) < 10) { console.println(a); }
 ```
 ## Foreach
 `foreach` in SLThree almost like in C#:
 ```csharp
+using linq;
 foreach (x in linq.range(1, 10)) { global.println(x); }
 ```
 This example uses `linq`, see [more details](https://github.com/AIexandrKotov/SLThree/wiki/using#linq)
@@ -45,10 +47,11 @@ This example uses `linq`, see [more details](https://github.com/AIexandrKotov/SL
 - You can use non-constant expressions in `case`
 - Not supported yet `default:`
 ```csharp
-a = global.readln() as i64;
+using console;
+a = conosole.readln() as i64;
 switch (a > 0) {
-    case false: global.println("<=0");
-    case true: global.println(">0");
+    case false: console.writeln("<=0");
+    case true: console.writeln(">0");
 }
 ```
 # Using
