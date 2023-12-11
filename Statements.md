@@ -1,17 +1,5 @@
-
-
-# All statements
-- [Expression](#expression)
-- [Condition](#сondition)
-- [Loops](#loops)
-  - [while](#while)
-  - [foreach](#foreach)
-- [Switch](#switch)
-- [Using](#using)
-- [Return](#return)
-
 # Expression
-You can use any expression as an statement like in C:
+You can use any [expression](https://github.com/AIexandrKotov/SLThree/wiki/Expressions) as an statement like in C:
 ```csharp
 2 + 2 * 2;
 ```
@@ -49,7 +37,7 @@ while ((a += 1) < 10) { global.println(a); }
 ```csharp
 foreach (x in linq.range(1, 10)) { global.println(x); }
 ```
-This example uses `linq`, see [more details](github.com/AIexandrKotov/SLThree/wiki/linq)
+This example uses `linq`, see [more details](https://github.com/AIexandrKotov/SLThree/wiki/using#linq)
 
 # Switch
 `switch` statement in SLThree almost like in C#, but:
@@ -86,5 +74,21 @@ func = a => {
 };
 func(2);
 ```
+# Context
+To find out what a context is, [follow here](https://github.com/AIexandrKotov/SLThree/wiki/Context).
 
-This article is valid for LANG 0.4
+Similar to [new context](https://github.com/AIexandrKotov/SLThree/wiki/Expressions) expression, but:
+- For LANG 0.5.2 cannot be anonymous
+- You can set the type cast via `: T` instead `new context {} as T`
+```csharp
+context A {
+    b = 2;
+}
+
+context B: SLThree.LongLiteral {
+    Value = 2; 
+}
+B.GetValue(null);
+```
+
+This article is valid for LANG 0.5
