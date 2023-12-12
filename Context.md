@@ -19,7 +19,7 @@ my.X = "X"
 ```
 
 ## Functions in SLThree:
-- Variables containers (but more fast than dictionaries)
+- Variables containers (but faster than dictionaries)
 - `return`/`break`/`continue` information container
 - Definition of initializers
 ```csharp
